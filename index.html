@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winged Solar Solutions — Deployable Solar Infrastructure for C&I, EPCs & Critical Power</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0B2744;
+  --navy-2: #0d2e4d;
+  --navy-light: #14385c;
+  --blue: #147BB7;
+  --blue-light: #2a9bd6;
+  --gold: #F5A623;
+  --gold-light: #ffb84a;
+  --white: #FFFFFF;
+  --gray: #F3F6F8;
+  --charcoal: #1A1F24;
+}
+* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+}
+.font-display { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+.text-balance { text-wrap: balance; }
+
+/* Background patterns */
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(20,123,183,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20,123,183,0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.dot-pattern {
+  background-image: radial-gradient(circle, rgba(245,166,35,0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.diag-pattern {
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 12px);
+}
+
+/* Section diagonal transitions */
+.diagonal-top {
+  clip-path: polygon(0, 4vw, 100% 0, 100% 100%, 0 100%);
+}
+.diagonal-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4vw), 0 100%);
+}
+.angled {
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+}
+
+/* Buttons */
+.btn-gold {
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 600;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-gold:hover {
+  background: var(--gold-light);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px -10px rgba(245,166,35,0.6);
+}
+.btn-outline {
+  border: 1px solid rgba(255,255,255,0.25);
+  color: var(--white);
+  background: rgba(255,255,255,0.02);
+  transition: all 0.25s ease;
+  backdrop-filter: blur(6px);
+}
+.btn-outline:hover {
+  border-color: var(--gold);
+  background: rgba(245,166,35,0.08);
+}
+.btn-ghost-dark {
+  border: 1px solid rgba(11,39,68,0.2);
+  color: var(--navy);
+  background: transparent;
+  transition: all 0.25s ease;
+}
+.btn-ghost-dark:hover {
+  background: var(--navy);
+  color: var(--white);
+}
+
+/* Cards */
+.card-tech {
+  background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: all 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+.card-tech::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+.card-tech:hover {
+  border-color: rgba(245,166,35,0.4);
+  transform: translateY(-4px);
+  background: linear-gradient(180deg, rgba(245,166,35,0.05) 0%, rgba(255,255,255,0.02) 100%);
+}
+.card-tech:hover::before { transform: translateX(100%); }
+
+.card-light {
+  background: var(--white);
+  border: 1px solid #e3e9ee;
+  transition: all 0.3s ease;
+}
+.card-light:hover {
+  border-color: var(--blue);
+  box-shadow: 0 20px 40px -20px rgba(11,39,68,0.15);
+  transform: translateY(-3px);
+}
+
+/* Proof chip */
+.chip {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(8px);
+}
+
+/* Number marker */
+.num-marker {
+  font-family: 'Space Grotesk', sans-serif;
+  font-feature-settings: "tnum";
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Header */
+.header-scrolled {
+  background: rgba(11,39,68,0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Hero image overlay */
+.hero-overlay {
+  background:
+    linear-gradient(180deg, rgba(11,39,68,0.5) 0%, rgba(11,39,68,0.85) 60%, rgba(11,39,68,1) 100%),
+    linear-gradient(90deg, rgba(11,39,68,0.8) 0%, rgba(11,39,68,0.3) 100%);
+}
+
+/* Workflow connector */
+.workflow-line {
+  background: linear-gradient(90deg, var(--blue) 0%, var(--gold) 100%);
+}
+
+/* Bar comparison */
+.bar-fill {
+  transition: width 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Mobile menu */
+.mobile-menu {
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.mobile-menu.open { transform: translateX(0); }
+
+/* Image with overlay */
+.img-frame {
+  position: relative;
+  overflow: hidden;
+}
+.img-frame img {
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.img-frame:hover img { transform: scale(1.05); }
+.img-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(11,39,68,0.6) 100%);
+  pointer-events: none;
+}
+
+/* Tag */
+.tag-blue {
+  background: rgba(20,123,183,0.15);
+  color: var(--blue-light);
+  border: 1px solid rgba(20,123,183,0.3);
+}
+.tag-gold {
+  background: rgba(245,166,35,0.15);
+  color: var(--gold);
+  border: 1px solid rgba(245,166,35,0.3);
+}
+
+/* Custom select / input */
+.input-field {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: white;
+  transition: all 0.2s ease;
+}
+.input-field:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: rgba(255,255,255,0.06);
+  box-shadow: 0 0 0 3px rgba(245,166,35,0.15);
+}
+.input-field::placeholder { color: rgba(255,255,255,0.4); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--navy-light); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--blue); }
+
+/* Pulse dot */
+.pulse-dot {
+  position: relative;
+}
+.pulse-dot::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.4;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.4; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+/* Hover lift */
+.lift { transition: transform 0.3s ease; }
+.lift:hover { transform: translateY(-3px); }
+
+/* SVG icon stroke */
+.icon-stroke { stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body class="bg-[#0B2744]">
+
+<!-- ============ HEADER ============ -->
+<header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-10 h-[90px] flex items-center justify-between">
+    <!-- Logo -->
+    <img
+  src="https://i.postimg.cc/VkJvZ78d/Transparent-png-01.png"
+  class="w-[150px] h-auto"
+  alt="Winged Solar"/>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-white/80">
+      <a href="#home" class="hover:text-[#F5A623] transition">Home</a>
+      <a href="#platforms" class="hover:text-[#F5A623] transition">Platforms</a>
+      <a href="#ci" class="hover:text-[#F5A623] transition">Commercial &amp; Industrial</a>
+      <a href="#epc" class="hover:text-[#F5A623] transition">EPC Advantage</a>
+      <a href="#critical" class="hover:text-[#F5A623] transition">Critical Infrastructure</a>
+      <a href="#power-water" class="hover:text-[#F5A623] transition">Power + Water</a>
+      <a href="#resources" class="hover:text-[#F5A623] transition">Resources</a>
+      <a href="#about" class="hover:text-[#F5A623] transition">About</a>
+      <a href="#contact" class="hover:text-[#F5A623] transition">Contact</a>
+    </nav>
+
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="#resources" class="px-4 py-2.5 text-[13px] font-medium btn-outline rounded-sm">Download Overview</a>
+      <a href="#consultation" class="px-5 py-2.5 text-[13px] btn-gold rounded-sm">Request Consultation</a>
+    </div>
+
+    <!-- Mobile Toggle -->
+    <button id="menuBtn" class="lg:hidden text-white p-2" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" class="icon-stroke"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu" class="mobile-menu fixed inset-0 z-40 bg-[#0B2744] lg:hidden pt-24 px-6 overflow-y-auto">
+  <nav class="flex flex-col gap-1 text-white text-lg font-medium border-t border-white/10 pt-6">
+    <a href="#home" class="py-3 border-b border-white/5">Home</a>
+    <a href="#platforms" class="py-3 border-b border-white/5">Platforms</a>
+    <a href="#ci" class="py-3 border-b border-white/5">Commercial &amp; Industrial</a>
+    <a href="#epc" class="py-3 border-b border-white/5">EPC Advantage</a>
+    <a href="#critical" class="py-3 border-b border-white/5">Critical Infrastructure</a>
+    <a href="#power-water" class="py-3 border-b border-white/5">Power + Water</a>
+    <a href="#industries" class="py-3 border-b border-white/5">Industries</a>
+    <a href="#resources" class="py-3 border-b border-white/5">Resources</a>
+    <a href="#about" class="py-3 border-b border-white/5">About</a>
+    <a href="#contact" class="py-3 border-b border-white/5">Contact</a>
+  </nav>
+  <div class="mt-6 flex flex-col gap-3">
+    <a href="#consultation" class="px-5 py-3.5 btn-gold rounded-sm text-center font-semibold">Request Consultation</a>
+    <a href="#resources" class="px-5 py-3.5 btn-outline rounded-sm text-center">Download Overview</a>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="relative min-h-[120vh] flex items-end overflow-hidden">
+  <!-- Background Image -->
+  <div class="absolute inset-0">
+    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2400&q=80" alt="Utility-scale solar infrastructure deployment" class="w-full h-full object-cover">
+    <div class="absolute inset-0 hero-overlay"></div>
+    <div class="absolute inset-0 grid-pattern opacity-40"></div>
+  </div>
+
+  <!-- Top status bar -->
+  <div class="absolute top-20 left-0 right-0 hidden md:block">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10 py-4 flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-white/60">
+      <div class="flex items-center gap-2">
+        <span class="pulse-dot w-1.5 h-1.5 bg-[#F5A623] rounded-full block"></span>
+        <span>Factory-Active · Q4 Deployment Window Open</span>
+      </div>
+      <div class="hidden lg:flex items-center gap-6">
+        <span>ISO 9001 Fabrication</span>
+        <span>UL 9540 Energy Storage</span>
+        <span>Made in U.S.A. Steel</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-10 pb-16 lg:pb-24 pt-32 w-full">
+    <div class="max-w-5xl">
+      <div class="inline-flex items-center gap-2 chip px-3 py-1.5 mb-7 text-[11px] tracking-[0.2em] uppercase text-white/80 rounded-sm">
+        <span class="w-1.5 h-1.5 bg-[#F5A623] rounded-full"></span>
+        Deployable Infrastructure · Engineered at Scale
+      </div>
+      <h1 class="font-display font-bold text-[42px] sm:text-[58px] lg:text-[78px] leading-[0.95] tracking-tight text-balance">
+        Deployable Solar<br>
+        Infrastructure for <span class="text-[#F5A623]">CI, EPCs</span>,<br>
+        and Critical Power.
+      </h1>
+      <p class="mt-7 text-base lg:text-xl text-white/70 max-w-2xl leading-relaxed">
+        Factory-built solar, storage, and power + water systems engineered for high-density deployment. Reduced field construction, faster energization, repeatable performance across every site.
+      </p>
+
+      <!-- Proof chips -->
+      <div class="mt-9 flex flex-wrap gap-2.5">
+        <span class="chip px-3.5 py-2 text-xs rounded-sm text-white/85">High-density deployment</span>
+        <span class="chip px-3.5 py-2 text-xs rounded-sm text-white/85">Factory-built infrastructure</span>
+        <span class="chip px-3.5 py-2 text-xs rounded-sm text-white/85">Reduced field construction</span>
+        <span class="chip px-3.5 py-2 text-xs rounded-sm text-white/85">Solar + battery storage</span>
+        <span class="chip px-3.5 py-2 text-xs rounded-sm text-white/85">Optional water-from-air integration</span>
+        <span class="chip px-3.5 py-2 text-xs rounded-sm text-white/85">U.S.-fabricated steel options</span>
+      </div>
+
+      <div class="mt-10 flex flex-col sm:flex-row gap-3">
+        <a href="#consultation" class="btn-gold px-7 py-4 rounded-sm text-sm font-semibold inline-flex items-center justify-center gap-2">
+          Request Consultation
+          <svg width="16" height="16" viewBox="0 0 24 24" class="icon-stroke"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#platforms" class="btn-outline px-7 py-4 rounded-sm text-sm font-semibold inline-flex items-center justify-center gap-2">
+          Explore Platforms
+        </a>
+      </div>
+
+      <!-- Hero metrics strip -->
+      <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-px bg-white/10 max-w-3xl">
+        <div class="bg-[#0B2744]/80 backdrop-blur px-5 py-5">
+          <div class="font-display text-3xl lg:text-4xl font-bold text-[#F5A623]">10x</div>
+          <div class="text-[11px] tracking-[0.15em] uppercase text-white/60 mt-1">Deployment Speed</div>
+        </div>
+        <div class="bg-[#0B2744]/80 backdrop-blur px-5 py-5">
+          <div class="font-display text-3xl lg:text-4xl font-bold text-[#F5A623]">70%</div>
+          <div class="text-[11px] tracking-[0.15em] uppercase text-white/60 mt-1">Less Field Labor</div>
+        </div>
+        <div class="bg-[#0B2744]/80 backdrop-blur px-5 py-5">
+          <div class="font-display text-3xl lg:text-4xl font-bold text-[#F5A623]">2MW+</div>
+          <div class="text-[11px] tracking-[0.15em] uppercase text-white/60 mt-1">Per Acre Density</div>
+        </div>
+        <div class="bg-[#0B2744]/80 backdrop-blur px-5 py-5">
+          <div class="font-display text-3xl lg:text-4xl font-bold text-[#F5A623]">24/7</div>
+          <div class="text-[11px] tracking-[0.15em] uppercase text-white/60 mt-1">Dispatchable Power</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-6 right-6 lg:right-10 z-10 hidden md:flex flex-col items-center gap-2 text-white/50 text-[10px] tracking-[0.2em] uppercase">
+    <span>Scroll</span>
+    <div class="w-px h-10 bg-gradient-to-b from-white/50 to-transparent"></div>
+  </div>
+</section>
+
+<!-- ============ TRUST BAR ============ -->
+<section class="bg-[#0B2744] border-y border-white/8 py-6 overflow-hidden">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+    <div class="flex items-center gap-8 text-[11px] tracking-[0.2em] uppercase text-white/40 overflow-hidden">
+      <span class="shrink-0 text-[#F5A623]">Trusted across</span>
+      <div class="flex-1 overflow-hidden">
+        <div class="flex gap-12 marquee-track whitespace-nowrap text-white/60">
+          <span>Utility-Scale Developers</span>
+          <span>·</span>
+          <span>National EPCs</span>
+          <span>·</span>
+          <span>Telecom Operators</span>
+          <span>·</span>
+          <span>Critical Infrastructure</span>
+          <span>·</span>
+          <span>Municipal Utilities</span>
+          <span>·</span>
+          <span>Mining &amp; Remote Ops</span>
+          <span>·</span>
+          <span>EV Charging Networks</span>
+          <span>·</span>
+          <span>Disaster Response</span>
+          <span>·</span>
+          <span>Utility-Scale Developers</span>
+          <span>·</span>
+          <span>National EPCs</span>
+          <span>·</span>
+          <span>Telecom Operators</span>
+          <span>·</span>
+          <span>Critical Infrastructure</span>
+          <span>·</span>
+          <span>Municipal Utilities</span>
+          <span>·</span>
+          <span>Mining &amp; Remote Ops</span>
+          <span>·</span>
+          <span>EV Charging Networks</span>
+          <span>·</span>
+          <span>Disaster Response</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INDUSTRY CHALLENGES ============ -->
+<section class="relative bg-[#0B2744] py-24 lg:py-32 overflow-hidden">
+  <div class="absolute inset-0 diag-pattern opacity-50"></div>
+  <div class="absolute top-0 right-0 w-1/3 h-px bg-gradient-to-l from-[#147BB7] to-transparent"></div>
+
+  <div class="relative max-w-[1400px] mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-12 gap-12 mb-16">
+      <div class="lg:col-span-5 reveal">
+        <div class="text-[11px] tracking-[0.25em] uppercase text-[#F5A623] mb-4">The Problem</div>
+        <h2 class="font-display font-bold text-4xl lg:text-5xl leading-[1.05] text-balance">
+          The grid is changing. Field-built solar can't keep up.
+        </h2>
+      </div>
+      <div class="lg:col-span-6 lg:col-start-7 reveal">
+        <p class="text-white/70 text-lg leading-relaxed">
+          Conventional ground-mount solar is slow, labor-dependent, and constrained by site conditions. For EPCs, developers, and operators facing aggressive timelines, difficult terrain, and grid volatility — the old model is breaking.
+        </p>
+        <div class="mt-6 flex items-center gap-3 text-sm text-[#147BB7]">
+          <span class="w-8 h-px bg-[#147BB7]"></span>
+          <span class="tracking-wide">Six forces reshaping energy infrastructure</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Challenge cards -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/8 border border-white/8">
+      <!-- Card 1 -->
+      <div class="bg-[#0B2744] p-8 reveal group">
+        <div class="flex items-start justify-between mb-6">
+          <div class="w-12 h-12 flex items-center justify-center bg-[#147BB7]/10 border border-[#147BB7]/30 rounded-sm text-[#147BB7]">
+            <svg width="22" height="22" viewBox="0 0 24 24" class="icon-stroke"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>
+          </div>
+          <span class="num-marker text-2xl font-bold">01</span>
+        </div>
+        <h3 class="font-display font-semibold text-xl mb-2">Land Constraints</h3>
+        <p class="text-white/60 text-sm leading-relaxed">Dense urban and industrial sites have no room for sprawling ground arrays. Power density per acre is now the deciding metric.</p>
+      </div>
+      <!-- Card 2 -->
+      <div class="bg-[#0B2744] p-8 reveal group">
+        <div class="flex items-start justify-between mb-6">
+          <div class="w-12 h-12 flex items-center justify-center bg-[#147BB7]/10 border border-[#147BB7]/30 rounded-sm text-[#147BB7]">
+            <svg width="22" height="22" viewBox="0 0 24 24" class="icon-stroke"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M9 11l-2 3M15 11l2 3"/></svg>
+          </div>
+          <span class="num-marker text-2xl font-bold">02</span>
+        </div>
+        <h3 class="font-display font-semibold text-xl mb-2">Labor Challenges</h3>
+        <p class="text-white/60 text-sm leading-relaxed">Skilled solar labor is scarce and expensive. Field construction absorbs unpredictable cost overruns and quality variance.</p>
+      </div>
+      <!-- Card 3 -->
+      <div class="bg-[#0B2744] p-8 reveal group">
+        <div class="flex items-start justify-between mb-6">
+          <div class="w-12 h-12 flex items-center justify-center bg-[#147BB7]/10 border border-[#147BB7]/30 rounded-sm text-[#147BB7]">
+            <svg width="22" height="22" viewBox="0 0 24 24" class="icon-stroke"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <span class="num-marker text-2xl font-bold">03</span>
+        </div>
+        <h3 class="font-display font-semibold text-xl mb-2">Construction Delays</h3>
+        <p class="text-white/60 text-sm leading-relaxed">Weather, permitting, and site prep push timelines by months. Every delay compounds carrying costs and deferred revenue.</p>
+      </div>
+      <!-- Card 4 -->
+      <div class="bg-[#0B2744] p-8 reveal group">
+        <div class="flex items-start justify-between mb-6">
+          <div class="w-12 h-12 flex items-center justify-center bg-[#147BB7]/10 border border-[#147BB7]/30 rounded-sm text-[#147BB7]">
+            <svg width="22" height="22" viewBox="0 0 24 24" class="icon-stroke"><path d="M4 4l16 16M4 4v6M4 4h6M20 20v-6M20 20h-6M4 12h6M12 20v-6"/></svg>
+          </div>
+          <span class="num-marker text-2xl font-bold">04</span>
+        </div>
+        <h3 class="font-display font-semibold text-xl mb-2">Utility Limitations</h3>
+        <p class="text-white/60 text-sm leading-relaxed">Interconnection queues stretch years. Behind-the-meter and off-grid systems are increasingly the only path to energization.</p>
+      </div>
+      <!-- Card 5 -->
+      <div class="bg-[#0B2744] p-8 reveal group">
+        <div class="flex items-start justify-between mb-6">
+          <div class="w-12 h-12 flex items-center justify-center bg-[#147BB7]/10 border border-[#147BB7]/30 rounded-sm text-[#147BB7]">
+            <svg width="22" height="22" viewBox="0 0 24 24" class="icon-stroke"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          </div>
+          <span class="num-marker text-2xl font-bold">05</span>
+        </div>
+        <h3 class="font-display font-semibold text-xl mb-2">Remote Deployment</h3>
+        <p class="text-white/60 text-sm leadingaxed">Mining, telecom, and disaster sites lack roads, foundations, and grid access. Infrastructure must arrive ready to run.</p>
+      </div>
+      <!-- Card 6 -->
+      <div class="bg-[#0B2744] p-8 reveal group">
+        <div class="flex items-start justify-between mb-6">
+          <div class="w-12 h-12 flex items-center justify-center bg-[#147BB7]/10 border border-[#147BB7]/30 rounded-sm text-[#147BB7]">
+            <svg width="22" height="22" viewBox="0 0 24 24" class="icon-stroke"><path d="M12 2L4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <span class="num-marker text-2xl font-bold">06</span>
+        </div>
+        <h3 class="font-display font-semibold text-xl mb-2">Critical Infrastructure</h3>
+        <p class="text-white/60 text-sm leading-relaxed">Data centers, water utilities, and emergency systems require hardened, dispatchable, and resilient power architecture.</p>
+      </div>
+    </div>
+
+    <!-- Supporting image strip -->
+    <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 reveal">
+      <div class="img-frame aspect-[4/3]"><img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=600&q=70" alt="Industrial power infrastructure" class="w-full h-full object-cover"></div>
+      <div class="img-frame aspect-[4/3]"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=600&q=70" alt="Utility transmission lines" class="w-full h-full object-cover"></div>
+      <div class="img-frame aspect-[4/3]"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=600&q=70" alt="Engineering control room" class="w-full h-full object-cover"></div>
+      <div class="img-frame aspect-[4/3]"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_JYH2GFAGAzXBnemy2HPBFX8-zuf22iG9Cw&s" alt="Solar construction site" class="w-full h-full object-cover"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FACTORY-BUILT BREAKTHROUGHS ============ -->
+<section class="relative bg-[#0d2e4d] py-24 lg:py-32 overflow-hidden diagonal-top">
+  <div class="absolute inset-0 grid-pattern opacity-30"></div>
+
+  <div class="relative max-w-[1400px] mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-12 gap-12 mb-16">
+      <div class="lg:col-span-7 reveal">
+        <div class="text-[11px] tracking-[0.25em] uppercase text-[#F5A623] mb-4">The Breakthrough</div>
+        <h2 class="font-display font-bold text-4xl lg:text-6xl leading-[1.0] text-balance">
+          We don't build solar in the field.<br>
+          <span class="text-[#147BB7]">We ship it.</span>
+        </h2>
+      </div>
+      <div class="lg:col-span-5 lg:pt-4 reveal">
+        <p class="text-white/70 text-base leading-relaxed">
+          Winged Solar infrastructure is engineered, fabricated, assembled, and tested inside controlled factory environments — then deployed as integrated units. The result: industrial-grade quality, predictable cost, and weeks instead of months.
+        </p>
+      </div>
+    </div>
+
+    <!-- Split image layout -->
+    <div class="grid lg:grid-cols-2 gap-px bg-white/10 mb-16">
+      <div class="relative bg-[#0B2744] reveal">
+        <div class="aspect-[4/3] img-frame">
+          <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&q=80" alt="Factory fabrication of solar infrastructure" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute top-5 left-5 chip px-3 py-1.5 text-[10px] tracking-[0.2em] uppercase rounded-sm">Inside the Factory</div>
+        <div class="p-7">
+          <div class="font-display text-xl font-semibold mb-2">Precision Fabrication</div>
+          <p class="text-white/60 text-sm leading-relaxed">Steel structures, electrical assemblies, and storage enclosures manufactured under ISO controls. Every unit identical. Every unit certified.</p>
+        </div>
+      </div>
+      <div class="relative bg-[#0B2744] reveal">
+        <div class="aspect-[4/3] img-frame">
+          <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80" alt="Field deployment of solar unit" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute top-5 left-5 chip px-3 py-1.5 text-[10px] tracking-[0.2em] uppercase rounded-sm">On-Site Deployment</div>
+        <div class="p-7">
+          <div class="font-display text-xl font-semibold mb-2">Rapid Energization</div>
+          <p class="text-white/60 text-sm leading-relaxed">Drop into position. Connect. Power on. Field work shifts from months of construction to days of integration and commissioning.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Workflow -->
+    <div class="reveal">
+      <div class="flex items-center gap-3 text-[11px] tracking-[0.25em] uppercase text-white/50 mb-8">
+        <span class="w-8 h-px bg-[#F5A623]"></span>
+        Deployment Workflow
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 border border-white/10 relative">
+        <!-- Connector line -->
+        <div class="hidden lg:block absolute top-[42px] left-[12.5%] right-[12.5%] h-0.5 workflow-line opacity-30 z-0"></div>
+
+        <div class="bg-[#0d2e4d] p-7 relative z-10">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-[52px] h-[52px] rounded-full bg-[#0B2744] border-2 border-[#F5A623] flex items-center justify-center text-[#F5A623] font-display font-bold text-lg">01</div>
+            <div class="text-[#F5A623]"><svg width="28" height="28" viewBox="0 0 24 24" class="icon-stroke"><path d="M2 20h20M4 20V8l4-4h8l4 4v12M9 20v-6h6v6"/></svg></div>
+          </div>
+          <div class="font-display font-semibold text-lg">Build</div>
+          <p class="text-white/60 text-sm mt-1.5">Engineered and assembled in factory-controlled environments.</p>
+        </div>
+        <div class="bg-[#0d2e4d] p-7 relative z-10">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-[52px] h-[52px] rounded-full bg-[#0B2744] border-2 border-[#F5A623] flex items-center justify-center text-[#F5A623] font-display font-bold text-lg">02</div>
+            <div class="text-[#F5A623]"><svg width="28" height="28" viewBox="0 0 24 24" class="icon-stroke"><path d="M3 17h2l3-6h8l3 6h2M5 17v2M19 17v2M7 11l1-4h8l1 4M9 17v-2h6v2"/></svg></div>
+          </div>
+          <div class="font-display font-semibold text-lg">Ship</div>
+          <p class="text-white/60 text-sm mt-1.5">Containerized transport via standard logistics to any site.</p>
+        </div>
+        <div class="bg-[#0d2e4d] p-7 relative z-10">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-[52px] h-[52px] rounded-full bg-[#0B2744] border-2 border-[#F5A623] flex items-center justify-center text-[#F5A623] font-display font-bold text-lg">03</div>
+            <div class="text-[#F5A623]"><svg width="28" height="28" viewBox="0 0 24 24" class="icon-stroke"><path d="M12 2v4M12 18v4M4 12H2M22 12h-2M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="3"/></svg></div>
+          </div>
+          <div class="font-display font-semibold text-lg">Deploy</div>
+          <p class="text-white/60 text-sm mt-1.5">Positioned, anchored, and integrated without major site work.</p>
+        </div>
+        <div class="bg-[#0d2e4d] p-7 relative z-10">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-[52px] h-[52px] rounded-full bg-[#0B2744] border-2 border-[#F5A623] flex items-center justify-center text-[#F5A623] font-display font-bold text-lg">04</div>
+            <div class="text-[#F5A623]"><svg width="28" height="28" viewBox="0 0 24 24" class="icon-stroke"><path d="M13 2L3 14h7l-1 8 11-13h-7l0-7z"/></svg></div>
+          </div>
+          <div class="font-display font-semibold text-lg">Power</div>
+          <p class="text-white/60 text-sm mt-1.5">Energize, monitor, and dispatch from day one — remotely managed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLATFORM FAMILY ============ -->
+<section id="platforms" class="relative bg-[#0B2744] py-24 lg:py-32 overflow-hidden">
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[#147BB7]/10 rounded-full blur-[120px]"></div>
+
+  <div class="relative max-w-[1400px] mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-12 gap-12 mb-16">
+      <div class="lg:col-span-6 reveal">
+        <div class="text-[11px] tracking-[0.25em] uppercase text-[#F5A623] mb-4">The Platforms</div>
+        <h2 class="font-display font-bold text-4xl lg:text-6xl leading-[1.0] text-balance">
+          One family. Three platforms. Any site.
+        </h2>
+      </div>
+      <div class="lg:col-span-5 lg:col-start-8 lg:pt-4 reveal">
+        <p class="text-white/70 text-base leading-relaxed">
+          A unified architecture across high-density, mobile, and compact form factors. Each platform is factory-built, storage-ready, and deployable across C&amp;I, EPC, telecom, and remote applications.
+        </p>
+      </div>
+    </div>
+
+    <!-- Product Cards -->
+    <div class="grid lg:grid-cols-3 gap-6">
+      <!-- EAGLE -->
+      <article class="card-tech rounded-sm overflow-hidden reveal">
+        <div class="relative aspect-[5/4] img-frame">
+          <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=900&q=80" alt="Eagle high-density solar infrastructure" class="w-full h-full object-cover">
+          <div class="absolute top-4 left-4 tag-gold px-2.5 py-1 text-[10px] tracking-[0.15em] uppercase rounded-sm">Flagship</div>
+          <div class="absolute bottom-4 left-4 right-4 z-10">
+            <div class="text-[10px] tracking-[0.25em] uppercase text-[#F5A623]">Platform 01</div>
+            <div class="font-display font-bold text-3xl mt-1">EAGLE</div>
+          </div>
+        </div>
+        <div class="p-7">
+          <p class="text-white/70 text-sm leading-relaxed mb-5">High-density deployable solar infrastructure for utility-scale, C&amp;I, and EPC deployments where land efficiency and repeatability are mission-critical.</p>
+          <ul class="space-y-2.5 mb-6 text-sm">
+            <li class="flex items-start gap-2.5 text-white/75"><span class="text-[#F5A623] mt-0.5">▸</span> Megawatt-scale generation per unit</li>
+            <li class="flex items-start gap-2.5 text-white/75"><span class="text-[#F5A623] mt-0.5">▸</span> Integrated storage architecture</li>
+            <li class="flex items-start gap-2.5 text-white/75"><span class="text-[#F5A623] mt-0.5">▸</span> Engineered for grid-tie or off-grid</li>
+            <li class="flex items-start gap-2.5 text-white/75"><span class="text-[#F5A623] mt-0.5">▸</span> U.S.-fabricated steel structure</li>
+          </ul>
+          <a href="#consultation" class="inline-flex items-center gap-2 text-sm font-semibold text-[#F5A623] hover:gap-3 transition-all">
+            Learn More
+            <svg width="14" height="14" viewBox="0 0 24 24" class="icon-stroke"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- HAWK -->
+      <article class="card-tech rounded-sm overflow-hidden reveal">
+        <div class="relative aspect-[5/4] img-frame">
+          <img src="https://images.unsplash.com/photo-1591958911259-bee2173bdccc?auto=format&fit=crop&w=900&q=80" alt="Hawk mobile solar and storage platform" class="w-full h-full object-cover">
+          <div class="absolute top-4 left-4 tag-blue px-2.5 py-1 text-[10px] tracking-[0.15em] uppercase rounded-sm">Mobile</div>
+          <div class="absolute bottom-4 left-4 right-4 z-10">
+            <div class="text-[10px] tracking-[0.25em] uppercase text-[#F5A623]">Platform 02</div>
+            <div class="font-display font-bold text-3xl mt-1">HAWK</div>
+          </div>
+        </div>
+        <div class="p-7">
+          <p class="text-white/70 text-sm leading-relaxed mb-5">Mobile solar + storage platform engineered for rapid repositioning. Telecom, EV charging, construction power, and disaster response.</p>
+          <ul class="space-y-2.5 mb-6 text-sm">
+            <li class="flex items-start gap-2.5 text-white/75"><span class="text-[#F5A623] mt-0.5">▸</span> Trailer-deployable in hours</li>
+            <li class="flex items-start gap-2.5 text-white/75"><span class="text-[#F5A623] mt-0.5">▸</span> Hybrid solar + battery + generator</li>
+            <li class="flex items-start gap-2.5 text-white/75"><span class="text-[#F5A623] mt-0.5">▸</span> Remote monitoring &amp; telemetry</li>
+            <li class="flex items-start gap-2.5 text-white/75"><span class="text-[#F5A623] mt-0.5">▸</span> Hardened for harsh environments</li>
+          </ul>
+          <a href="#consultation" class="inline-flex items-center gap-2 text-sm font-semibold text-[#F5A623] hover:gap-3 transition-all">
+            Learn More
+            <svg width="14" height="14" viewBox="0 0 24 24" class="icon-stroke"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- SPARROW -->
+      <article class="card-tech rounded-sm overflow-hidden reveal">
+        <div class="relative aspect-[5/4] img-frame">
+          <img src="https://images.unsplash.com/photo-1605980776566-0486c3ac7617?auto=format&fit=crop&w=900&q=80" alt="Sparrow compact solar storage platform" class="w-full h-full object-cover">
+          <div class="absolute top-4 left-4 tag-blue px-2.5 py-1 text-[10px] tracking-[0.15em] uppercase rounded-sm">Compact</div>
+          <div class="absolute bottom-4 left-4 right-4 z-10">
+            <div class="text-[10px] tracking-[0.25em] uppercase text-[#F5A623]">Platform 03</div>
+            <div class="font-display font-bold text-3xl mt-1">SPARROW</div>
+          </div>
+        </div>
+        <div class="p-7">
+          <p class="text-white/70 text-sm leading-relaxed mb-5">Compact portable solar + storage for distributed power: remote sensors, telecom micro-sites, agricultural systems, and backup power.</p>
+          <ul class="space-y-2.5 mb-6 text-sm">
+            <li class="flex items-start gap-2.5 text-white/75"><span class="text-[#F5A623] mt-0.5">▸</span> Plug-and-play installation</li>
+            <li class="flex items-start gap-2.5 text-white/75"><span class="text-[#F5A623] mt-0.5">▸</span> Modular storage expansion</li>
+            <li class="flex items-start gap-2.5 text-white/75"><span class="text-[#F5A623] mt-0.5">▸</span> IoT-ready communications</li>
+            <li class="flex items-start gap-2.5 text-white/75"><span class="text-[#F5A623] mt-0.5">▸</span> Low-maintenance design</li>
+          </ul>
+          <a href="#consultation" class="inline-flex items-center gap-2 text-sm font-semibold text-[#F5A623] hover:gap-3 transition-all">
+            Learn More
+            <svg width="14" height="14" viewBox="0 0 24 24" class="icon-stroke"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EPC & C&I ADVANTAGES ============ -->
+<section id="epc" class="relative bg-[#F3F6F8] text-[#1A1F24] py-24 lg:py-32 overflow-hidden diagonal-top">
+  <div class="absolute inset-0 opacity-[0.4]" style="background-image: linear-gradient(rgba(11,39,68,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(11,39,68,0.04) 1px, transparent 1px); background-size: 48px 48px;"></div>
+
+  <div class="relative max-w-[1400px] mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-12 gap-12 mb-14">
+      <div class="lg:col-span-7 reveal">
+        <div class="text-[11px] tracking-[0.25em] uppercase text-[#147BB7] mb-4">The Advantage</div>
+        <h2 class="font-display font-bold text-4xl lg:text-6xl leading-[1.0] text-[#0B2744] text-balance">
+          Traditional ground mount vs. <span class="text-[#147BB7]">Winged Solar.</span>
+        </h2>
+      </div>
+      <div class="lg:col-span-5 lg:pt-4 reveal">
+        <p class="text-[#1A1F24]/70 text-base leading-relaxed">
+          For EPCs and C&amp;I developers, the comparison is decisive. Higher density, lower complexity, faster deployment, and repeatable quality — across every project.
+        </p>
+      </div>
+    </div>
+
+    <!-- Comparison table -->
+    <div class="grid lg:grid-cols-2 gap-px bg-[#0B2744]/15 border border-[#0B2744]/15 mb-14 reveal">
+      <!-- Traditional -->
+      <div class="bg-white p-8">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <div class="text-[10px] tracking-[0.25em] uppercase text-[#1A1F24]/50 mb-1">Conventional</div>
+            <div class="font-display font-bold text-2xl text-[#1A1F24]">Traditional Ground Mount</div>
+          </div>
+          <div class="w-12 h-12 bg-[#1A1F24]/5 flex items-center justify-center rounded-sm">
+            <svg width="24" height="24" viewBox="0 0 24 24" class="icon-stroke text-[#1A1F24]/60"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </div>
+        </div>
+        <ul class="space-y-3.5 text-sm">
+          <li class="flex items-start gap-3"><span class="text-[#1A1F24]/40 mt-1">●</span> <span class="text-[#1A1F24]/75">Low energy density per acre — extensive land requirements</span></li>
+          <li class="flex items-start gap-3"><span class="text-[#1A1F24]/40 mt-1">●</span> <span class="text-[#1A1F24]/75">Major earthwork, grading, and foundation work</span></li>
+          <li class="flex items-start gap-3"><span class="text-[#1A1F24]/40 mt-1">●</span> <span class="text-[#1A1F24]/75">Long field construction timelines (6–18 months)</span></li>
+          <li class="flex items-start gap-3"><span class="text-[#1A1F24]/40 mt-1">●</span> <span class="text-[#1A1F24]/75">High skilled-labor dependency on site</span></li>
+          <li class="flex items-start gap-3"><span class="text-[#1A1F24]/40 mt-1">●</span> <span class="text-[#1A1F24]/75">Quality variance between crews and projects</span></li>
+        </ul>
+      </div>
+      <!-- Winged -->
+      <div class="bg-[#0B2744] text-white p-8 relative">
+        <div class="absolute top-0 right-0 bg-[#F5A623] text-[#0B2744] text-[10px] tracking-[0.2em] uppercase font-bold px-3 py-1.5">Advantage</div>
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <div class="text-[10px] tracking-[0.25em] uppercase text-[#F5A623] mb-1">Factory-Built</div>
+            <div class="font-display font-bold text-2xl">Winged Solar</div>
+          </div>
+          <div class="w-12 h-12 bg-[#F5A623]/10 border border-[#F5A623]/30 flex items-center justify-center rounded-sm">
+            <svg width="24" height="24" viewBox="0 0 24 24" class="icon-stroke text-[#F5A623]"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+        </div>
+        <ul class="space-y-3.5 text-sm">
+          <li class="flex items-start gap-3"><span class="text-[#F5A623] mt-1">▸</span> <span class="text-white/85">2MW+ per acre — high-density deployment</span></li>
+          <li class="flex items-start gap-3"><span class="text-[#F5A623] mt-1">▸</span> <span class="text-white/85">Minimal site disruption, no major foundations</span></li>
+          <li class="flex items-start gap-3"><span class="text-[#F5A623] mt-1">▸</span> <span class="text-white/85">Weeks, not months — energization in days</span></li>
+          <li class="flex items-start gap-3"><span class="text-[#F5A623] mt-1">▸</span> <span class="text-white/85">70% less field labor required</span></li>
+          <li class="flex items-start gap-3"><span class="text-[#F5A623] mt-1">▸</span> <span class="text-white/85">Repeatable factory-grade quality every unit</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Metrics comparison -->
+    <div class="bg-white border border-[#0B2744]/10 p-8 lg:p-10 reveal">
+      <div class="grid lg:grid-cols-5 gap-8 items-center">
+        <div class="lg:col-span-2">
+          <div class="text-[10px] tracking-[0.25em] uppercase text-[#147BB7] mb-2">Performance Index</div>
+          <div class="font-display font-bold text-2xl text-[#0B2744]">Measured against industry baselines</div>
+          <p class="text-sm text-[#1A1F24]/60 mt-3">Side-by-side metrics from deployed Winged Solar installations vs. conventional ground-mount projects of comparable scale.</p>
+        </div>
+        <div class="lg:col-span-3 space-y-5">
+          <!-- Bar 1 -->
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1.5">
+              <span class="text-[#0B2744]">Land Efficiency</span>
+              <span class="text-[#147BB7]">+340%</span>
+            </div>
+            <div class="h-2 bg-[#0B2744]/10 relative">
+              <div class="absolute top-0 left-0 h-full bg-[#1A1F24]/30 bar-fill" style="width: 22%"></div>
+              <div class="absolute top-0 left-0 h-full bg-gradient-to-r from-[#147BB7] to-[#F5A623] bar-fill" style="width: 96%"></div>
+            </div>
+          </div>
+          <!-- Bar 2 -->
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1.5">
+              <span class="text-[#0B2744]">Deployment Speed</span>
+              <span class="text-[#147BB7]">+520%</span>
+            </div>
+            <div class="h-2 bg-[#0B2744]/10 relative">
+              <div class="absolute top-0 left-0 h-full bg-[#1A1F24]/30 bar-fill" style="width: 18%"></div>
+              <div class="absolute top-0 left-0 h-full bg-gradient-to-r from-[#147BB7] to-[#F5A623] bar-fill" style="width: 93%"></div>
+            </div>
+          </div>
+          <!-- Bar 3 -->
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1.5">
+              <span class="text-[#0B2740]">Field Labor Reduction</span>
+              <span class="text-[#147BB7]">-70%</span>
+            </div>
+            <div class="h-2 bg-[#0B2744]/10 relative">
+              <div class="absolute top-0 left-0 h-full bg-[#1A1F24]/30 bar-fill" style="width: 90%"></div>
+              <div class="absolute top-0 left-0 h-full bg-gradient-to-r from-[#147BB7] to-[#F5A623] bar-fill" style="width: 30%"></div>
+            </div>
+          </div>
+          <!-- Bar 4 -->
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1.5">
+              <span class="text-[#0B2744]">Site Disruption</span>
+              <span class="text-[#147BB7]">-85%</span>
+            </div>
+            <div class="h-2 bg-[#0B2744]/10 relative">
+              <div class="absolute top-0 left-0 h-full bg-[#1A1F24]/30 bar-fill" style="width: 92%"></div>
+              <div class="absolute top-0 left-0 h-full bg-gradient-to-r from-[#147BB7] to-[#F5A623] bar-fill" style="width: 14%"></div>
+            </div>
+          </div>
+          <!-- Bar 5 -->
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1.5">
+              <span class="text-[#0B2744]">Construction Complexity</span>
+              <span class="text-[#147BB7]">-78%</span>
+            </div>
+            <div class="h-2 bg-[#0B2744]/10 relative">
+              <div class="absolute top-0 left-0 h-full bg-[#1A1F24]/30 bar-fill" style="width: 88%"></div>
+              <div class="absolute top-0 left-0 h-full bg-gradient-to-r from-[#147BB7] to-[#F5A623] bar-fill" style="width: 19%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-6 pt-6 border-t border-[#0B2744]/10 flex flex-wrap items-center gap-4 text-[11px] text-[#1A1F24]/50">
+        <span class="flex items-center gap-2"><span class="w-3 h-2 bg-[#1A1F24]/30"></span>Conventional Ground Mount</span>
+        <span class="flex items-center gap-2"><span class="w-3 h-2 bg-gradient-to-r from-[#147BB7] to-[#F5A623]"></span>Winged Solar Deployable</span>
+      </div>
+    </div>
+
+    <!-- Case quote -->
+    <div class="mt-14 grid lg:grid-cols-3 gap-6 reveal">
+      <div class="bg-[#0B2744] text-white p-8 lg:col-span-2">
+        <svg width="32" height="32" viewBox="0 0 24 24" class="text-[#F5A623] mb-4" fill="currentColor"><path d="M10 11H6a2 2 0 0 1-2-2V7a4 4 0 0 1 4-4h0v2a2 2 0 0 0-2 2v0h2v4zm10 0h-4a2 2 0 0 1-2-2V7a4 4 0 0 1 4-4h0v2a2 2 0 0 0-2 2v0h2v4z" opacity=".4"/><path d="M3 13c0-3 2-5 5-5v2c-2 0-3 1-3 3v1h3v4H3v-5zm10 0c0-3 2-5 5-5v2c-2 0-3 1-3 3v1h3v4h-5v-5z"/></svg>
+        <p class="font-display text-xl lg:text-2xl leading-snug text-white/90">"Winged Solar compressed what would have been an 11-month ground-mount into a 9-week deployable installation. The unit showed up engineered, tested, and ready to interconnect."</p>
+        <div class="mt-6 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-[#147BB7]/20 border border-[#147BB7]/40 flex items-center justify-center font-display font-bold text-[#147BB7]">DR</div>
+          <div>
+            <div class="font-semibold text-sm">Daniel Reyes</div>
+            <div class="text-xs text-white/50">Director of Engineering · National EPC</div>
+          </div>
+        </div>
+      </div>
+      <div class="img-frame aspect-[4/3] lg:aspect-auto">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Industrial deployment site" class="w-full h-full object-cover">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POWER + WATER ============ -->
+<section id="power-water" class="relative bg-[#0B2744] py-24 lg:py-32 overflow-hidden">
+  <div class="absolute -top-20 -right-20 w-[500px] h-[500px] bg-[#147BB7]/15 rounded-full blur-[120px]"></div>
+  <div class="absolute -bottom-20 -left-20 w-[500px] h-[500px] bg-[#F5A623]/10 rounded-full blur-[120px]"></div>
+
+  <div class="relative max-w-[1400px] mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-12 gap-12 mb-16">
+      <div class="lg:col-span-6 reveal">
+        <div class="text-[11px] tracking-[0.25em] uppercase text-[#F5A623] mb-4">Power + Water</div>
+        <h2 class="font-display font-bold text-4xl lg:text-6xl leading-[1.0] text-balance">
+          Energy and water, <span class="text-[#147BB7]">in one closed loop.</span>
+        </h2>
+      </div>
+      <div class="lg:col-span-5 lg:col-start-8 lg:pt-4 reveal">
+        <p class="text-white/70 text-base leading-relaxed">
+          Winged Solar integrates atmospheric water generation directly into the power architecture. The same factory-built platform delivers clean electricity and drinkable water — ideal for remote operations, critical infrastructure, and disaster response.
+        </p>
+      </div>
+    </div>
+
+    <!-- Infographic -->
+    <div class="bg-[#0d2e4d] border border-white/10 p-8 lg:p-12 reveal">
+      <div class="text-[10px] tracking-[0.25em] uppercase text-white/50 mb-8">Closed-Loop Architecture</div>
+
+      <!-- Flow -->
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-3 items-stretch">
+        <!-- Step 1 -->
+        <div class="relative">
+          <div class="bg-[#0B2744] border border-white/10 p-6 h-full">
+            <div class="w-12 h-12 bg-[#F5A623]/10 border border-[#F5A623]/30 flex items-center justify-center text-[#F5A623] mb-4 rounded-sm">
+              <svg width="24" height="24" viewBox="0 0 24 24" class="icon-stroke"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>
+            </div>
+            <div class="text-[10px] tracking-[0.2em] uppercase text-[#147BB7] mb-1">Stage 01</div>
+            <div class="font-display font-bold text-lg mb-1.5">Solar Generation</div>
+            <p class="text-xs text-white/55 leading-relaxed">High-density PV arrays harvest direct solar energy across the deployment footprint.</p>
+          </div>
+          <div class="hidden lg:flex absolute top-1/2 -right-2.5 -translate-y-1/2 w-5 h-5 items-center justify-center text-[#F5A623] z-10">
+            <svg width="16" height="16" viewBox="0 0 24 24" class="icon-stroke"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+        </div>
+        <!-- Step 2 -->
+        <div class="relative">
+          <div class="bg-[#0B2744] border border-white/10 p-6 h-full">
+            <div class="w-12 h-12 bg-[#F5A623]/10 border border-[#F5A623]/30 flex items-center justify-center text-[#F5A623] mb-4 rounded-sm">
+              <svg width="24" height="24" viewBox="0 0 24 24" class="icon-stroke"><rect x="3" y="7" width="16" height="10" rx="1"/><path d="M21 10v4M7 12h2M11 12h2"/></svg>
+            </div>
+            <div class="text-[10px] tracking-[0.2em] uppercase text-[#147BB7] mb-1">Stage 02</div>
+            <div class="font-display font-bold text-lg mb-1.5">Battery Storage</div>
+            <p class="text-xs text-white/55 leading-relaxed">Integrated lithium-ion storage dispatches power around the clock, stabilizing output.</p>
+          </div>
+          <div class="hidden lg:flex absolute top-1/2 -right-2.5 -translate-y-1/2 w-5 h-5 items-center justify-center text-[#F5A623] z-10">
+            <svg width="16" height="16" viewBox="0 0 24 24" class="icon-stroke"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+        </div>
+        <!-- Step 3 -->
+        <div class="relative">
+          <div class="bg-[#0B2744] border border-[#F5A623]/30 p-6 h-full relative">
+            <div class="absolute top-3 right-3 tag-gold px-2 py-0.5 text-[9px] tracking-[0.15em] uppercase rounded-sm">Signature</div>
+            <div class="w-12 h-12 bg-[#F5A623]/10 border border-[#F5A623]/30 flex items-center justify-center text-[#F5A623] mb-4 rounded-sm">
+              <svg width="24" height="24" viewBox="0 0 24 24" class="icon-stroke"><path d="M12 3s6 5.5 6 11a6 6 0 0 1-12 0c0-5.5 6-11 6-11z"/></svg>
+            </div>
+            <div class="text-[10px] tracking-[0.2em] uppercase text-[#147BB7] mb-1">Stage 03</div>
+            <div class="font-display font-bold text-lg mb-1.5">Water From Air</div>
+            <p class="text-xs text-white/55 leading-relaxed">Atmospheric water generators condense drinkable water directly from ambient humidity.</p>
+          </div>
+          <div class="hidden lg:flex absolute top-1/2 -right-2.5 -translate-y-1/2 w-5 h-5 items-center justify-center text-[#F5A623] z-10">
+            <svg width="16" height="16" viewBox="0 0 24 24" class="icon-stroke"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+        </div>
+        <!-- Step 4 -->
+        <div class="relative">
+          <div class="bg-[#0B2744] border border-white/10 p-6 h-full">
+            <div class="w-12 h-12 bg-[#F5A623]/10 border border-[#F5A623]/30 flex items-center justify-center text-[#F5A623] mb-4 rounded-sm">
+              <svg width="24" height="24" viewBox="0 0 24 24" class="icon-stroke"><path d="M3 4h18l-7 9v7l-4-2v-5L3 4z"/></svg>
+            </div>
+            <div class="text-[10px] tracking-[0.2em] uppercase text-[#147BB7] mb-1">Stage 04</div>
+            <div class="font-display font-bold text-lg mb-1.5">Filtration</div>
+            <p class="text-xs text-white/55 leading-relaxed">Multi-stage filtration and mineralization deliver potable water to WHO standards.</p>
+          </div>
+          <div class="hidden lg:flex absolute top-1/2 -right-2.5 -translate-y-1/2 w-5 h-5 items-center justify-center text-[#F5A623] z-10">
+            <svg width="16" height="16" viewBox="0 0 24 24" class="icon-stroke"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+        </div>
+        <!-- Step 5 -->
+        <div class="relative">
+          <div class="bg-[#0B2744] border border-white/10 p-6 h-full">
+            <div class="w-12 h-12 bg-[#F5A623]/10 border border-[#F5A623]/30 flex items-center justify-center text-[#F5A623] mb-4 rounded-sm">
+              <svg width="24" height="24" viewBox="0 0 24 24" class="icon-stroke"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.66 3.58 3 8 3s8-1.34 8-3V6M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
+            </div>
+            <div class="text-[10px] tracking-[0.2em] uppercase text-[#147BB7] mb-1">Stage 05</div>
+            <div class="font-display font-bold text-lg mb-1.5">Storage</div>
+            <p class="text-xs text-white/55 leading-relaxed">Treated water is held in sanitized reservoirs ready for distribution or continued use.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Output metrics -->
+      <div class="mt-10 pt-8 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <div class="font-display text-3xl lg:text-4xl font-bold text-[#F5A623]">500+</div>
+          <div class="text-[10px] tracking-[0.2em] uppercase text-white/55 mt-1.5">Liters Water / Day</div>
+        </div>
+        <div>
+          <div class="font-display text-3xl lg:text-4xl font-bold text-[#F5A623]">100%</div>
+          <div class="text-[10px] tracking-[0.2em] uppercase text-white/55 mt-1.5">Off-Grid Capable</div>
+        </div>
+        <div>
+          <div class="font-display text-3xl lg:text-4xl font-bold text-[#F5A623]">WHO</div>
+          <div class="text-[10px] tracking-[0.2em] uppercase text-white/55 mt-1.5">Potable Standard</div>
+        </div>
+        <div>
+          <div class="font-display text-3xl lg:text-4xl font-bold text-[#F5A623]">Zero</div>
+          <div class="text-[10px] tracking-[0.2em] uppercase text-white/55 mt-1.5">Municipal Hookup</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Water imagery strip -->
+    <div class="mt-10 grid grid-cols-2 lg:grid-cols-3 gap-3 reveal">
+      <div class="img-frame aspect-[16/10]"><img src="https://images.unsplash.com/photo-1559825481-12a05cc00344?auto=format&fit=crop&w=800&q=70" alt="Water infrastructure" class="w-full h-full object-cover"></div>
+      <div class="img-frame aspect-[16/10]"><img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=70" alt="Industrial facility" class="w-full h-full object-cover"></div>
+      <div class="img-frame aspect-[16/10] col-span-2 lg:col-span-1"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=800&q=70" alt="Power infrastructure deployment" class="w-full h-full object-cover"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INDUSTRIES SERVED ============ -->
+<section id="industries" class="relative bg-[#0d2e4d] py-24 lg:py-32 overflow-hidden">
+  <div class="absolute inset-0 diag-pattern opacity-40"></div>
+  <div class="relative max-w-[1400px] mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-12 gap-12 mb-14">
+      <div class="lg:col-span-6 reveal">
+        <div class="text-[11px] tracking-[0.25em] uppercase text-[#F5A623] mb-4">Industries</div>
+        <h2 class="font-display font-bold text-4xl lg:text-6xl leading-[1.0] text-balance">
+          Built for the operators who power the world.
+        </h2>
+      </div>
+      <div class="lg:col-span-5 lg:col-start-8 lg:pt-4 reveal">
+        <p class="text-white/70 text-base leading-relaxed">
+          From national EPCs to telecom networks to disaster response teams — Winged Solar platforms are deployed wherever reliable, dispatchable, factory-built infrastructure is required.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 border border-white/10">
+      <!-- Industry: C&I -->
+      <article class="bg-[#0B2744] group relative overflow-hidden reveal">
+        <div class="aspect-[4/3] img-frame">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=70" alt="Commercial and industrial facility" class="w-full h-full object-cover">
+        </div>
+        <div class="p-6">
+          <div class="w-10 h-10 bg-[#147BB7]/15 border border-[#147BB7]/30 flex items-center justify-center text-[#147BB7] mb-3.5 rounded-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" class="icon-stroke"><path d="M3 21h18M5 21V8l4-3v16M15 21V11l4-3v13M9 11h0M9 14h0M9 17h0M15 14h0M15 17h0"/></svg>
+          </div>
+          <h3 class="font-display font-semibold text-lg mb-1.5">Commercial &amp; Industrial</h3>
+          <p class="text-white/55 text-sm leading-relaxed">Behind-the-meter generation and storage for warehouses, manufacturing, and distribution centers.</p>
+        </div>
+      </article>
+      <!-- Industry: EPCs -->
+      <article class="bg-[#0B2744] group relative overflow-hidden reveal">
+        <div class="aspect-[4/3] img-frame">
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=70" alt="Construction and EPC engineering" class="w-full h-full object-cover">
+        </div>
+        <div class="p-6">
+          <div class="w-10 h-10 bg-[#147BB7]/15 border border-[#147BB7]/30 flex items-center justify-center text-[#147BB7] mb-3.5 rounded-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" class="icon-stroke"><path d="M2 22h20M3 22V9l9-6 9 6v13M9 22v-7h6v7"/></svg>
+          </div>
+          <h3 class="font-display font-semibold text-lg mb-1.5">EPCs &amp; Developers</h3>
+          <p class="text-white/55 text-sm leading-relaxed">Repeatable utility-scale deployment that compresses schedules and reduces field risk.</p>
+        </div>
+      </article>
+      <!-- Industry: EV Charging -->
+      <article class="bg-[#0B2744] group relative overflow-hidden reveal">
+        <div class="aspect-[4/3] img-frame">
+          <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=700&q=70" alt="EV charging station" class="w-full h-full object-cover">
+        </div>
+        <div class="p-6">
+          <div class="w-10 h-10 bg-[#147BB7]/15 border border-[#147BB7]/30 flex items-center justify-center text-[#147BB7] mb-3.5 rounded-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" class="icon-stroke"><path d="M5 13l1-7h8l1 7M5 13v6h2v-3h6v3h2v-6M9 13V9M11 13V9M16 8l3 3v6h-3"/></svg>
+          </div>
+          <h3 class="font-display font-semibold text-lg mb-1.5">EV Charging</h3>
+          <p class="text-white/55 text-sm leading-relaxed">Highway corridors and depot charging powered without grid upgrades or lengthy interconnection.</p>
+        </div>
+      </article>
+      <!-- Industry: Agriculture -->
+      <article class="bg-[#0B2744] group relative overflow-hidden reveal">
+        <div class="aspect-[4/3] img-frame">
+          <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=700&q=70" alt="Agricultural solar deployment" class="w-full h-full object-cover">
+        </div>
+        <div class="p-6">
+          <div class="w-10 h-10 bg-[#147BB7]/15 border border-[#147BB7]/30 flex items-center justify-center text-[#147BB7] mb-3.5 rounded-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" class="icon-stroke"><path d="M12 22V8M5 12c0-3 2-6 4-6M19 12c0-3-2-6-4-6M5 22V14M19 22V14"/></svg>
+          </div>
+          <h3 class="font-display font-semibold text-lg mb-1.5">Agriculture</h3>
+          <p class="text-white/55 text-sm leading-relaxed">Irrigation, processing, and cold storage power for remote agricultural operations.</p>
+        </div>
+      </article>
+      <!-- Industry: Telecom -->
+      <article class="bg-[#0B2744] group relative overflow-hidden reveal">
+        <div class="aspect-[4/3] img-frame">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgO2FmHbtm6qoxN9NlAkv5GtYMXGf9GNO_qA&s" alt="Telecom tower infrastructure" class="w-full h-full object-cover">
+        </div>
+        <div class="p-6">
+          <div class="w-10 h-10 bg-[#147BB7]/15 border border-[#147BB7]/30 flex items-center justify-center text-[#147BB7] mb-3.5 rounded-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" class="icon-stroke"><path d="M5 21l7-18 7 18M8 14h8M10 18h4"/></svg>
+          </div>
+          <h3 class="font-display font-semibold text-lg mb-1.5">Telecom</h3>
+          <p class="text-white/55 text-sm leading-relaxed">Off-grid cell sites and edge data centers with reliable hybrid power architecture.</p>
+        </div>
+      </article>
+      <!-- Industry: Municipal -->
+      <article class="bg-[#0B2744] group relative overflow-hidden reveal">
+        <div class="aspect-[4/3] img-frame">
+          <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=700&q=70" alt="Municipal infrastructure" class="w-full h-full object-cover">
+        </div>
+        <div class="p-6">
+          <div class="w-10 h-10 bg-[#147BB7]/15 border border-[#147BB7]/30 flex items-center justify-center text-[#147BB7] mb-3.5 rounded-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" class="icon-stroke"><path d="M3 21h18M5 21V7h14v14M9 21v-4h6v4M9 11h2M13 11h2M9 14h2M13 14h2"/></svg>
+          </div>
+          <h3 class="font-display font-semibold text-lg mb-1.5">Municipal Infrastructure</h3>
+          <p class="text-white/55 text-sm leading-relaxed">Resilient power for water treatment, public buildings, and emergency services.</p>
+        </div>
+      </article>
+      <!-- Industry: Mining -->
+      <article class="bg-[#0B2744] group relative overflow-hidden reveal">
+        <div class="aspect-[4/3] img-frame">
+          <img src="https://images.unsplash.com/photo-1599619351208-3e6c839d6828?auto=format&fit=crop&w=700&q=70" alt="Mining remote operations" class="w-full h-full object-cover">
+        </div>
+        <div class="p-6">
+          <div class="w-10 h-10 bg-[#147BB7]/15 border border-[#147BB7]/30 flex items-center justify-center text-[#147BB7] mb-3.5 rounded-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" class="icon-stroke"><path d="M14 4l6 6-9 9H5v-6l9-9zM11 7l6 6"/></svg>
+          </div>
+          <h3 class="font-display font-semibold text-lg mb-1.5">Mining &amp; Remote Ops</h3>
+          <p class="text-white/55 text-sm leading-relaxed">Diesel displacement and microgrid power for off-grid extraction and processing sites.</p>
+        </div>
+      </article>
+      <!-- Industry: Disaster Response -->
+      <article class="bg-[#0B2744] group relative overflow-hidden reveal">
+        <div class="aspect-[4/3] img-frame">
+          <img src="https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?auto=format&fit=crop&w=700&q=70" alt="Disaster response infrastructure" class="w-full h-full object-cover">
+        </div>
+        <div class="p-6">
+          <div class="w-10 h-10 bg-[#147BB7]/15 border border-[#147BB7]/30 flex items-center justify-center text-[#147BB7] mb-3.5 rounded-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" class="icon-stroke"><path d="M12 2L4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z"/><path d="M12 8v4M12 16h0"/></svg>
+          </div>
+          <h3 class="font-display font-semibold text-lg mb-1.5">Disaster Response</h3>
+          <p class="text-white/55 text-sm leading-relaxed">Mobile power and water deployed within hours to support recovery operations.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERIOR PAGE TEMPLATE: PLATFORM DEEP DIVE ============ -->
+<section id="ci" class="relative bg-[#0B2744] py-24 lg:py-32 overflow-hidden">
+  <div class="absolute inset-0 grid-pattern opacity-30"></div>
+  <div class="relative max-w-[1400px] mx-auto px-6 lg:px-10">
+
+    <div class="text-[11px] tracking-[0.25em] uppercase text-[#F5A623] mb-4 reveal">Platform Spotlight</div>
+    <h2 class="font-display font-bold text-4xl lg:text-5xl leading-[1.05] mb-16 text-balance reveal">
+      An example of how each platform page is structured.
+    </h2>
+
+    <!-- Hero image -->
+    <div class="relative aspect-[21/9] img-frame mb-12 reveal">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlYkj5UvXBf1_--TKCktE7YtSt6zoBX9M35g&s" alt="Eagle platform hero" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0B2744] via-transparent to-transparent"></div>
+      <div class="absolute bottom-8 left-8 right-8">
+        <div class="tag-gold inline-block px-3 py-1 text-[10px] tracking-[0.2em] uppercase rounded-sm mb-3">Eagle Platform</div>
+        <h3 class="font-display font-bold text-3xl lg:text-5xl text-balance">High-Density Deployable Solar Infrastructure</h3>
+      </div>
+    </div>
+
+    <!-- Overview -->
+    <div class="grid lg:grid-cols-12 gap-12 mb-16">
+      <div class="lg:col-span-4 reveal">
+        <div class="text-[10px] tracking-[0.25em] uppercase text-[#147BB7] mb-3">Overview</div>
+        <div class="font-display text-xl font-semibold">Engineered for scale, designed for the field.</div>
+      </div>
+      <div class="lg:col-span-7 lg:col-start-6 reveal">
+        <p class="text-white/70 text-base leading-relaxed mb-5">Eagle is the flagship Winged Solar platform — a factory-built, megawatt-class solar and storage system engineered for high-density deployment across C&amp;I, utility, and EPC projects. Each unit arrives pre-assembled, pre-tested, and ready to interconnect.</p>
+        <p class="text-white/70 text-base leading-relaxed">By shifting construction into the factory, Eagle eliminates the unpredictability of field-built solar. Site work is reduced to positioning, anchoring, and electrical integration — compressing months of installation into days.</p>
+      </div>
+    </div>
+
+    <!-- Benefits grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 border border-white/10 mb-16">
+      <div class="bg-[#0B2744] p-7 reveal">
+        <div class="num-marker font-display text-4xl font-bold mb-3">2MW+</div>
+        <div class="text-sm text-white/65">Energy density per acre, dramatically reducing land requirements versus conventional arrays.</div>
+      </div>
+      <div class="bg-[#0B2744] p-7 reveal">
+        <div class="num-marker font-display text-4xl font-bold mb-3">9 wks</div>
+        <div class="text-sm text-white/65">Average deployment window from delivery to commercial energization.</div>
+      </div>
+      <div class="bg-[#0B2744] p-7 reveal">
+        <div class="num-marker font-display text-4xl font-bold mb-3">-70%</div>
+        <div class="text-sm text-white/65">Reduction in field labor hours compared to equivalent ground-mount projects.</div>
+      </div>
+      <div class="bg-[#0B2744] p-7 reveal">
+        <div class="num-marker font-display text-4xl font-bold mb-3">100%</div>
+        <div class="text-sm text-white/65">Factory-tested prior to shipment — every unit ships certified and ready.</div>
+      </div>
+    </div>
+
+    <!-- Technical cards -->
+    <div class="grid lg:grid-cols-3 gap-6 reveal">
+      <div class="card-tech p-7">
+        <div class="w-11 h-11 bg-[#147BB7]/15 border border-[#147BB7]/30 flex items-center justify-center text-[#147BB7] mb-4 rounded-sm">
+          <svg width="22" height="22" viewBox="0 0 24 24" class="icon-stroke"><path d="M12 2v4M12 18v4M4 12H2M22 12h-2M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="font-display font-semibold text-lg mb-2">Generation Array</div>
+        <p class="text-white/60 text-sm leading-relaxed">High-efficiency monocrystalline modules mounted on engineered steel tracking or fixed-tilt architecture.</p>
+      </div>
+      <div class="card-tech p-7">
+        <div class="w-11 h-11 bg-[#147BB7]/15 border border-[#147BB7]/30 flex items-center justify-center text-[#147BB7] mb-4 rounded-sm">
+          <svg width="22" height="22" viewBox="0 0 24 24" class="icon-stroke"><rect x="3" y="7" width="16" height="10" rx="1"/><path d="M21 10v4"/></svg>
+        </div>
+        <div class="font-display font-semibold text-lg mb-2">Storage Bank</div>
+        <p class="text-white/60 text-sm leading-relaxed">Integrated LFP battery architecture with UL 9540 compliance and intelligent thermal management.</p>
+      </div>
+      <div class="card-tech p-7">
+        <div class="w-11 h-11 bg-[#147BB7]/15 border border-[#147BB7]/30 flex items-center justify-center text-[#147BB7] mb-4 rounded-sm">
+          <svg width="22" height="22" viewBox="0 0 24 24" class="icon-stroke"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M7 14h4"/></svg>
+        </div>
+        <div class="font-display font-semibold text-lg mb-2">Control &amp; Telemetry</div>
+        <p class="text-white/60 text-sm leading-relaxed">Remote monitoring, dispatch, and predictive maintenance through industrial SCADA integration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA + FORM ============ -->
+<section id="consultation" class="relative bg-[#0d2e4d] py-24 lg:py-32 overflow-hidden">
+  <div class="absolute inset-0 diag-pattern opacity-50"></div>
+  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#F5A623] to-transparent"></div>
+
+  <div class="relative max-w-[1400px] mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-12 gap-12">
+      <!-- Left content -->
+      <div class="lg:col-span-6 reveal">
+        <div class="text-[11px] tracking-[0.25em] uppercase text-[#F5A623] mb-4">Engage</div>
+        <h2 class="font-display font-bold text-4xl lg:text-6xl leading-[1.0] text-balance mb-6">
+          Bring your site online faster.
+        </h2>
+        <p class="text-white/70 text-base lg:text-lg leading-relaxed mb-8 max-w-xl">
+          Tell our engineering team about your project. We'll identify the right Winged Solar platform, estimate deployment timelines, and outline a path from factory to energization.
+        </p>
+
+        <!-- Credibility -->
+        <div class="border-t border-white/10 pt-6 mt-8">
+          <div class="text-[10px] tracking-[0.25em] uppercase text-white/45 mb-3">An Infrastructure Technology Company</div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-sm bg-[#F5A623]/15 border border-[#F5A623]/30 flex items-center justify-center">
+              <svg width="22" height="22" viewBox="0 0 24 24" class="icon-stroke text-[#F5A623]"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7l3-7z"/></svg>
+            </div>
+            <div>
+              <div class="font-display font-bold text-base">Brought to you by EnPower Star</div>
+              <div class="text-xs text-white/55">Engineering energy infrastructure at industrial scale.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick contact -->
+        <div class="mt-8 grid grid-cols-2 gap-4 max-w-md">
+          <div>
+            <div class="text-[10px] tracking-[0.2em] uppercase text-white/45 mb-1">Engineering Desk</div>
+            <div class="text-sm font-medium">+1 (512) 555-0142</div>
+          </div>
+          <div>
+            <div class="text-[10px] tracking-[0.2em] uppercase text-white/45 mb-1">Project Inquiries</div>
+            <div class="text-sm font-medium">projects@wingedsolar.com</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right form -->
+      <div class="lg:col-span-5 lg:col-start-8 reveal">
+        <form id="consultForm" class="bg-[#0B2744] border border-white/10 p-8 lg:p-10">
+          <div class="text-[10px] tracking-[0.25em] uppercase text-[#F5A623] mb-2">Request Consultation</div>
+          <div class="font-display font-bold text-2xl mb-7">Project Intake</div>
+
+          <div class="space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-[11px] tracking-wide uppercase text-white/55 block mb-1.5">First Name</label>
+                <input type="text" required class="input-field w-full px-3.5 py-2.5 text-sm" placeholder="Daniel">
+              </div>
+              <div>
+                <label class="text-[11px] tracking-wide uppercase text-white/55 block mb-1.5">Last Name</label>
+                <input type="text" required class="input-field w-full px-3.5 py-2.5 text-sm" placeholder="Reyes">
+              </div>
+            </div>
+            <div>
+              <label class="text-[11px] tracking-wide uppercase text-white/55 block mb-1.5">Work Email</label>
+              <input type="email" required class="input-field w-full px-3.5 py-2.5 text-sm" placeholder="daniel@company.com">
+            </div>
+            <div>
+              <label class="text-[11px] tracking-wide uppercase text-white/55 block mb-1.5">Company</label>
+              <input type="text" class="input-field w-full px-3.5 py-2.5 text-sm" placeholder="Organization">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-[11px] tracking-wide uppercase text-white/55 block mb-1.5">Sector</label>
+                <select class="input-field w-full px-3.5 py-2.5 text-sm">
+                  <option value="" class="bg-[#0B2744]">Select…</option>
+                  <option class="bg-[#0B2744]">Commercial &amp; Industrial</option>
+                  <option class="bg-[#0B2744]">EPC / Developer</option>
+                  <option class="bg-[#0B2744]">Critical Infrastructure</option>
+                  <option class="bg-[#0B2744]">Telecom</option>
+                  <option class="bg-[#0B2744]">EV Charging</option>
+                  <option class="bg-[#0B2744]">Mining / Remote</option>
+                  <option class="bg-[#0B2744]">Municipal</option>
+                  <option class="bg-[#0B2744]">Disaster Response</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[11px] tracking-wide uppercase text-white/55 block mb-1.5">Project Size</label>
+                <select class="input-field w-full px-3.5 py-2.5 text-sm">
+                  <option value="" class="bg-[#0B2744]">Select…</option>
+                  <option class="bg-[#0B2744]">&lt; 500 kW</option>
+                  <option class="bg-[#0B2744]">500 kW – 2 MW</option>
+                  <option class="bg-[#0B2744]">2 – 10 MW</option>
+                  <option class="bg-[#0B2744]">10+ MW</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="text-[11px] tracking-wide uppercase text-white/55 block mb-1.5">Project Details</label>
+              <textarea rows="3" class="input-field w-full px-3.5 py-2.5 text-sm resize-none" placeholder="Tell us about site location, timeline, and application…"></textarea>
+            </div>
+            <button type="submit" class="btn-gold w-full py-3.5 rounded-sm text-sm font-semibold inline-flex items-center justify-center gap-2 mt-2">
+              Submit Consultation Request
+              <svg width="14" height="14" viewBox="0 0 24 24" class="icon-stroke"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <p class="text-[11px] text-white/40 text-center pt-1">Your information is handled under enterprise confidentiality.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact" class="bg-[#0B2744] border-t border-white/10 pt-20 pb-10">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-12 gap-12 pb-14 border-b border-white/10">
+      <!-- Brand block -->
+      <div class="lg:col-span-4">
+        <a href="#home" class="flex items-center gap-3 mb-6">
+          <img src="https://i.postimg.cc/VkJvZ78d/Transparent-png-01.png">
+          <div class="leading-tight">
+            <div class="font-display font-bold text-base tracking-tight text-white">WINGED SOLAR</div>
+            <div class="text-[10px] tracking-[0.2em] text-[#147BB7] font-medium uppercase">Solutions</div>
+          </div>
+        </a>
+        <p class="text-white/55 text-sm leading-relaxed max-w-sm mb-6">Factory-built deployable solar, storage, and power + water infrastructure for C&amp;I, EPCs, and critical power applications.</p>
+        <div class="text-[10px] tracking-[0.25em] uppercase text-white/45 mb-3">Brought to you by</div>
+        <div class="flex items-center gap-2 text-sm">
+          <svg width="20" height="20" viewBox="0 0 24 24" class="icon-stroke text-[#F5A623]"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7l3-7z"/></svg>
+          <span class="font-display font-semibold">EnPower Star</span>
+        </div>
+      </div>
+
+      <!-- Footer links -->
+      <div class="lg:col-span-2">
+        <div class="text-[10px] tracking-[0.25em] uppercase text-[#F5A623] mb-4">Platforms</div>
+        <ul class="space-y-2.5 text-sm text-white/65">
+          <li><a href="#platforms" class="hover:text-[#F5A623]">Eagle</a></li>
+          <li><a href="#platforms" class="hover:text-[#F5A623]">Hawk</a></li>
+          <li><a href="#platforms" class="hover:text-[#F5A623]">Sparrow</a></li>
+          <li><a href="#power-water" class="hover:text-[#F5A623]">Power + Water</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-2">
+        <div class="text-[10px] tracking-[0.25em] uppercase text-[#F5A623] mb-4">Solutions</div>
+        <ul class="space-y-2.5 text-sm text-white/65">
+          <li><a href="#ci" class="hover:text-[#F5A623]">Commercial &amp; Industrial</a></li>
+          <li><a href="#epc" class="hover:text-[#F5A623]">EPC Advantage</a></li>
+          <li><a href="#critical" class="hover:text-[#F5A623]">Critical Infrastructure</a></li>
+          <li><a href="#industries" class="hover:text-[#F5A623]">Industries</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-2">
+        <div class="text-[10px] tracking-[0.25em] uppercase text-[#F5A623] mb-4">Resources</div>
+        <ul class="space-y-2.5 text-sm text-white/65">
+          <li><a href="#resources" class="hover:text-[#F5A623]">Overview Deck</a></li>
+          <li><a href="#resources" class="hover:text-[#F5A623]">Technical Library</a></li>
+          <li><a href="#resources" class="hover:text-[#F5A623]">Case Studies</a></li>
+          <li><a href="#resources" class="hover:text-[#F5A623]">Certifications</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-2">
+        <div class="text-[10px] tracking-[0.25em] uppercase text-[#F5A623] mb-4">Company</div>
+        <ul class="space-y-2.5 text-sm text-white/65">
+          <li><a href="#about" class="hover:text-[#F5A623]">About</a></li>
+          <li><a href="#about" class="hover:text-[#F5A623]">Engineering</a></li>
+          <li><a href="#about" class="hover:text-[#F5A623]">Manufacturing</a></li>
+          <li><a href="#consultation" class="hover:text-[#F5A623]">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Contact details -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 py-10 border-b border-white/10">
+      <div>
+        <div class="text-[10px] tracking-[0.2em] uppercase text-white/45 mb-1.5">Headquarters</div>
+        <div class="text-sm text-white/80 leading-relaxed">1500 Industrial Pkwy<br>Austin, TX 78744</div>
+      </div>
+      <div>
+        <div class="text-[10px] tracking-[0.2em] uppercase text-white/45 mb-1.5">Fabrication Facility</div>
+        <div class="text-sm text-white/80 leading-relaxed">Region 4 — U.S. Steel Belt<br>ISO 9001 Certified</div>
+      </div>
+      <div>
+        <div class="text-[10px] tracking-[0.2em] uppercase text-white/45 mb-1.5">Engineering Desk</div>
+        <div class="text-sm text-white/80 leading-relaxed">+1 (512) 555-0142<br>Mon–Fri · 7AM–7PM CT</div>
+      </div>
+      <div>
+        <div class="text-[10px] tracking-[0.2em] uppercase text-white/45 mb-1.5">Project Inquiries</div>
+        <div class="text-sm text-white/80 leading-relaxed">projects@wingedsolar.com<br>media@wingedsolar.com</div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="pt-8 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] text-white/45">
+        <span>© 2026 Winged Solar Solutions. All rights reserved. Design and Developed By Abdul Al Mahmud</span>
+        <a href="#" class="hover:text-[#F5A623]">Privacy Policy</a>
+        <a href="#" class="hover:text-[#F5A623]">Terms of Use</a>
+        <a href="#" class="hover:text-[#F5A623]">Security</a>
+        <a href="#" class="hover:text-[#F5A623]">Compliance</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#" aria-label="LinkedIn" class="w-9 h-9 border border-white/15 hover:border-[#F5A623] hover:text-[#F5A623] flex items-center justify-center text-white/70 transition rounded-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.339 18.337V9.881H5.667v8.456h2.672zM7.003 8.71a1.547 1.547 0 1 0 0-3.093 1.547 1.547 0 0 0 0 3.093zm11.336 9.627v-4.65c0-2.474-.527-4.375-3.422-4.375-1.39 0-2.321.762-2.701 1.484h-.04V9.88h-2.563v8.456h2.672v-4.18c0-1.106.21-2.179 1.581-2.179 1.354 0 1.374 1.267 1.374 2.25v4.109h2.672z"/></svg>
+        </a>
+        <a href="#" aria-label="X" class="w-9 h-9 border border-white/15 hover:border-[#F5A623] hover:text-[#F5A623] flex items-center justify-center text-white/70 transition rounded-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="#" aria-label="YouTube" class="w-9 h-9 border border-white/15 hover:border-[#F5A623] hover:text-[#F5A623] flex items-center justify-center text-white/70 transition rounded-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ TOAST ============ -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] opacity-0 translate-y-3 transition-all duration-300 pointer-events-none">
+  <div class="bg-[#0B2744] border border-[#F5A623]/40 px-5 py-3.5 flex items-center gap-3 shadow-2xl rounded-sm">
+    <svg width="20" height="20" viewBox="0 0 24 24" class="icon-stroke text-[#F5A623]"><path d="M20 6L9 17l-5-5"/></svg>
+    <span class="text-sm text-white" id="toastMsg">Request submitted. Our engineering team will reach out shortly.</span>
+  </div>
+</div>
+
+<script>
+// ============ HEADER SCROLL ============
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 40) header.classList.add('header-scrolled');
+  else header.classList.remove('header-scrolled');
+});
+
+// ============ MOBILE MENU ============
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+});
+mobileMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+});
+
+// ============ REVEAL ON SCROLL ============
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+revealEls.forEach(el => io.observe(el));
+
+// ============ ANIMATE BARS WHEN VISIBLE ============
+const barSection = document.querySelector('#epc');
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      // bars are already styled via inline widths; we just confirm visibility
+      barObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+if (barSection) barObserver.observe(barSection);
+
+// ============ FORM SUBMIT ============
+const form = document.getElementById('consultForm');
+const toast = document.getElementById('toast');
+const toastMsg = document.getElementById('toastMsg');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  toastMsg.textContent = 'Consultation request received — engineering will respond within 1 business day.';
+  toast.style.opacity = '1';
+  toast.style.transform = 'translate(-50%, 0)';
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translate(-50%, 12px)';
+  }, 4000);
+  form.reset();
+});
+
+// ============ SMOOTH ANCHOR OFFSET ============
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const top = target.getBoundingClientRect().top + window.scrollY - 70;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
